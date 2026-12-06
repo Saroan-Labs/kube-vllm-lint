@@ -1,0 +1,76 @@
+# Models in the built-in table. `make models` regenerates models.yaml from
+# this list, reading each model's config.json and safetensors sizes from the
+# Hugging Face Hub (public metadata, no token needed).
+#
+#   id:      the Hugging Face repo id people put in `vllm serve <id>`
+#   config:  an ungated mirror with an identical config.json, for gated repos
+#   aliases: other names for the same weights (older repo names, base model)
+#
+# To add a model: append it here, run `make models`, commit both files.
+
+# Meta Llama (gated; config read from unsloth mirrors)
+- id: meta-llama/Llama-3.2-1B-Instruct
+  config: unsloth/Llama-3.2-1B-Instruct
+  aliases: [meta-llama/Llama-3.2-1B]
+- id: meta-llama/Llama-3.2-3B-Instruct
+  config: unsloth/Llama-3.2-3B-Instruct
+  aliases: [meta-llama/Llama-3.2-3B]
+- id: meta-llama/Llama-3.1-8B-Instruct
+  config: unsloth/Llama-3.1-8B-Instruct
+  aliases: [meta-llama/Meta-Llama-3.1-8B-Instruct, meta-llama/Llama-3.1-8B, meta-llama/Meta-Llama-3.1-8B]
+- id: meta-llama/Llama-3.1-70B-Instruct
+  config: unsloth/Meta-Llama-3.1-70B-Instruct
+  aliases: [meta-llama/Meta-Llama-3.1-70B-Instruct, meta-llama/Llama-3.1-70B]
+- id: meta-llama/Llama-3.3-70B-Instruct
+  config: unsloth/Llama-3.3-70B-Instruct
+- id: RedHatAI/Meta-Llama-3.1-8B-Instruct-FP8
+  aliases: [neuralmagic/Meta-Llama-3.1-8B-Instruct-FP8]
+- id: RedHatAI/Llama-3.3-70B-Instruct-FP8-dynamic
+- id: hugging-quants/Meta-Llama-3.1-70B-Instruct-AWQ-INT4
+
+# Mistral
+- id: mistralai/Mistral-7B-Instruct-v0.3
+- id: mistralai/Mistral-Small-24B-Instruct-2501
+- id: mistralai/Mixtral-8x7B-Instruct-v0.1
+
+# Qwen
+- id: Qwen/Qwen2.5-1.5B-Instruct
+- id: Qwen/Qwen2.5-7B-Instruct
+- id: Qwen/Qwen2.5-7B-Instruct-AWQ
+- id: Qwen/Qwen2.5-14B-Instruct
+- id: Qwen/Qwen2.5-32B-Instruct
+- id: Qwen/Qwen2.5-32B-Instruct-AWQ
+- id: Qwen/Qwen2.5-72B-Instruct
+- id: Qwen/Qwen2.5-Coder-7B-Instruct
+- id: Qwen/Qwen2.5-Coder-32B-Instruct
+- id: Qwen/Qwen3-4B
+- id: Qwen/Qwen3-8B
+- id: Qwen/Qwen3-8B-FP8
+- id: Qwen/Qwen3-14B
+- id: Qwen/Qwen3-32B
+- id: Qwen/Qwen3-30B-A3B
+
+# Google Gemma (gated; sliding-window layers)
+- id: google/gemma-2-9b-it
+  config: unsloth/gemma-2-9b-it
+- id: google/gemma-2-27b-it
+  config: unsloth/gemma-2-27b-it
+- id: google/gemma-3-12b-it
+  config: unsloth/gemma-3-12b-it
+- id: google/gemma-3-27b-it
+  config: unsloth/gemma-3-27b-it
+
+# Microsoft
+- id: microsoft/Phi-3-mini-4k-instruct
+- id: microsoft/phi-4
+
+# DeepSeek distills (standard Llama/Qwen architectures)
+- id: deepseek-ai/DeepSeek-R1-Distill-Llama-8B
+- id: deepseek-ai/DeepSeek-R1-Distill-Qwen-7B
+- id: deepseek-ai/DeepSeek-R1-Distill-Qwen-14B
+- id: deepseek-ai/DeepSeek-R1-Distill-Qwen-32B
+- id: deepseek-ai/DeepSeek-R1-Distill-Llama-70B
+
+# OpenAI open weights (MXFP4, alternating sliding-window layers)
+- id: openai/gpt-oss-20b
+- id: openai/gpt-oss-120b

@@ -1,0 +1,39 @@
+# Qwen2.5 72B across GPUs: parallel sizes, shm and GPU count don't line up.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: qwen-72b
+spec:
+  serviceName: qwen-72b
+  selector:
+    matchLabels: {app: qwen-72b}
+  template:
+    metadata:
+      labels: {app: qwen-72b}
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: node.kubernetes.io/instance-type
+                    operator: In
+                    values: [p4d.24xlarge]
+      containers:
+        - name: server
+          image: vllm/vllm-openai:v0.11.0
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              pip install -q hf_transfer && \
+              exec vllm serve Qwen/Qwen2.5-72B-Instruct \
+                --tensor-parallel-size 2 \
+                --max-model-len $(MAX_LEN) \
+                --gpu-memory-utilization 0.98
+          env:
+            - {name: MAX_LEN, value: "32768"}
+          resources:
+            limits:
+              nvidia.com/gpu: "4"
+          readinessProbe:
+            httpGet: {path: /health, port: 8000}

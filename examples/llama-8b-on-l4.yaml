@@ -1,0 +1,28 @@
+# A typical first attempt: Llama 3.1 8B on one L4. It fails to start.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llama-8b
+  namespace: llm
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: llama-8b}
+  template:
+    metadata:
+      labels: {app: llama-8b}
+    spec:
+      nodeSelector:
+        nvidia.com/gpu.product: NVIDIA-L4
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:latest
+          args: ["meta-llama/Llama-3.1-8B-Instruct"]
+          ports:
+            - containerPort: 8000
+          resources:
+            limits:
+              nvidia.com/gpu: "1"
+          livenessProbe:
+            httpGet: {path: /health, port: 8000}
+            initialDelaySeconds: 60
